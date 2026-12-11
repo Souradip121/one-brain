@@ -1,4 +1,4 @@
-![one-brain](docs/images/hero.png)
+![Momo the red panda holds up a glowing brain/ folder while four robot agents plug into it](docs/images/hero.jpg)
 
 # one-brain
 
@@ -114,6 +114,8 @@ Run commands from inside the vault, or pass `--vault PATH` from anywhere.
 
 ## The five house rules
 
+![A dollhouse with rooms for Daily, Projects, People, Meetings and Notes; Momo hands keys to four robot guests](docs/images/03-house.jpg)
+
 1. **Boring rooms.** Plain folders with obvious names: `Projects/`, `People/`, `Daily/`, `Meetings/`. Any agent, and any human, can find anything without a tour.
 2. **One map on the fridge.** `Notes/Context Map.md` says what matters right now in under 150 lines. Every session starts there, then opens the real note before claiming anything.
 3. **One rulebook, tiny keys.** All the rules live in `AGENTS.md`. Each agent's own file is a three-line pointer, so the rules never drift apart.
@@ -121,6 +123,8 @@ Run commands from inside the vault, or pass `--vault PATH` from anywhere.
 5. **Git is the time machine.** One commit per session, prefixed with the agent's name (`claude: ...`, `gemini: ...`). If an agent makes a mess, you roll it back.
 
 ## Three helpers
+
+![The doorman, the housekeeper and the relay baton](docs/images/07-three-guards.jpg)
 
 - **The doorman** (`brain scan`, installed as a pre-commit hook) checks everything you are about to commit for API keys, tokens, private keys and password assignments. A hit blocks the commit and shows only the first four characters. A genuine false alarm can carry `brain:allow` on that line.
 - **The housekeeper** (`brain check`) walks the house and reports, file by file, what is fine, what is getting stale and what is broken. Run it before every commit; agents are told to.
@@ -154,7 +158,7 @@ Many tools now read `AGENTS.md` on their own; the adapters cover the ones that l
 | Claude Code | `CLAUDE.md` → `AGENTS.md` | adapter included |
 | OpenAI Codex (CLI, IDE, cloud) | `AGENTS.md` | native |
 | Gemini CLI | `GEMINI.md` → `AGENTS.md` | adapter included |
-| Google Antigravity | `GEMINI.md` → `AGENTS.md` | adapter included |
+| Google Antigravity | `GEMINI.md` / `AGENTS.md` | if your version doesn't pick them up, add a workspace rule: "Read AGENTS.md first" |
 | Cursor | `.cursor/rules/one-brain.mdc` → `AGENTS.md` | adapter included |
 | GitHub Copilot | `.github/copilot-instructions.md` → `AGENTS.md` | adapter included |
 | ChatGPT, Grok, other chat apps | whatever you give them | paste "Read AGENTS.md first" and attach or connect the vault |
@@ -186,6 +190,7 @@ Fake secrets in the tests are assembled at runtime, so scanning this repository 
 ## Credits
 
 - **Timour Kosters** for the post and template that started this: [obsidian-agent-backend](https://github.com/timkosters/obsidian-agent-backend), the idea of an Obsidian vault as the backend for your agents. one-brain is written from scratch and adds adapters for Gemini, Cursor and Copilot, the `brain.py` CLI (housekeeper, safe log appends, relay-baton handoffs) and the pre-commit doorman.
+- **Illustrations:** Momo the red panda and friends, made with Nano Banana 3 in Google AI Studio. More in [docs/images](docs/images).
 - **Obsidian** for the [connectors](https://obsidian.md/help/connectors) and [obsidian-skills](https://github.com/obsidianmd/obsidian-skills).
 
 ## License
