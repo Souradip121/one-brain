@@ -1,0 +1,11 @@
+# Obsidian per-device state
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+
+# OS and tool noise
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.brain-tmp

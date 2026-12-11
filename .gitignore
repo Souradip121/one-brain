@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Obsidian per-device state
+.obsidian/workspace*.json
+
+# brain.py temporary files
+*.brain-tmp

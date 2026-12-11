@@ -1,0 +1,30 @@
+#!/bin/sh
+# one-brain doorman: scans staged files for secrets before every commit.
+# Install with:  python tools/brain.py hook install
+# A false alarm? Add "brain:allow" to that line. Skipping the check entirely
+# (git commit --no-verify) lets the secret into history, so fix it instead.
+
+ROOT=$(git rev-parse --show-toplevel) || exit 1
+BRAIN="${ONE_BRAIN_PY:-$ROOT/tools/brain.py}"
+
+if [ ! -f "$BRAIN" ]; then
+    echo "one-brain doorman: cannot find $BRAIN" >&2
+    echo "Copy the tools/ folder into the vault, or set ONE_BRAIN_PY to the path of brain.py." >&2
+    exit 1
+fi
+
+# On Windows (Git Bash) "python3" is often the Microsoft Store stub, so try it last there.
+case "$(uname -s 2>/dev/null)" in
+    MINGW*|MSYS*|CYGWIN*) candidates="python py python3" ;;
+    *) candidates="python3 python" ;;
+esac
+
+for candidate in $candidates; do
+    if command -v "$candidate" >/dev/null 2>&1 &&
+        "$candidate" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' >/dev/null 2>&1; then
+        exec "$candidate" "$BRAIN" scan --staged
+    fi
+done
+
+echo "one-brain doorman: Python 3.9+ not found, so the secret scan could not run." >&2
+exit 1
